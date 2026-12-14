@@ -1,0 +1,58 @@
+[
+ {"id":"morning-checkin","title":"Morning greeting & wellness check","lines":[
+  {"s":"caregiver","en":"Good morning, Mr. Wang! I'm Lily, your caregiver today. How are you feeling?","zh":"王伯伯，早上好！我是今天来照顾您的护理员丽丽。您今天感觉怎么样？","yue":"王伯，早晨！我係今日嚟照顧你嘅護理員Lily。你今日覺得點呀？"},
+  {"s":"client","en":"Morning. I didn't sleep very well last night. My back is a little sore.","zh":"早上好。我昨晚睡得不太好，腰有点酸。","yue":"早晨。我琴晚瞓得唔係幾好，條腰有啲痠。"},
+  {"s":"caregiver","en":"I'm sorry to hear that. Let me check your blood pressure and temperature first, okay?","zh":"听到您不舒服，我很担心。我先帮您量一下血压和体温，好吗？","yue":"聽到你唔舒服，我好擔心呀。我幫你度吓血壓同埋體溫先，好唔好？"},
+  {"s":"client","en":"Okay, go ahead.","zh":"好的，你量吧。","yue":"好呀，你度啦。"},
+  {"s":"caregiver","en":"Your blood pressure is 130 over 80, and your temperature is normal. After breakfast, I'll help you do some gentle stretches.","zh":"您的血压是一百三十，八十，体温也正常。吃完早餐以后，我陪您做一些轻松的伸展运动。","yue":"你個血壓係一百三十，八十，體溫都正常。食完早餐之後，我陪你做啲輕鬆嘅伸展運動。"}
+ ]},
+ {"id":"medication","title":"Medication reminder","lines":[
+  {"s":"caregiver","en":"Mrs. Chen, it's nine o'clock. Time to take your morning medicine.","zh":"陈阿姨，现在九点了，该吃早上的药了。","yue":"陳太，而家九點喇，夠鐘食朝早嘅藥喇。"},
+  {"s":"client","en":"Which ones do I take this morning?","zh":"我早上要吃哪几种药呀？","yue":"我朝早要食邊幾隻藥呀？"},
+  {"s":"caregiver","en":"One blood pressure pill and one diabetes pill. Please take them with a full glass of water.","zh":"一粒降血压的药，还有一粒糖尿病的药。请用一整杯温水送服。","yue":"一粒降血壓藥，仲有一粒糖尿病藥。記得飲一杯暖水送藥呀。"},
+  {"s":"client","en":"I think I already took the blood pressure pill earlier.","zh":"我好像刚才已经吃过降血压的药了。","yue":"我好似頭先已經食咗粒降血壓藥喇。"},
+  {"s":"caregiver","en":"Let me check your pill organizer. The Monday morning slot is still full, so you haven't taken it yet. Don't worry, I'll record it in your log.","zh":"我看一下您的药盒。星期一早上的格子还是满的，所以您还没吃。别担心，我会记录在护理日志里。","yue":"我睇吓你個藥盒先。星期一朝早嗰格仲係滿嘅，即係你未食。唔使擔心，我會記低喺護理紀錄度。"}
+ ]},
+ {"id":"bathing","title":"Bathing & personal care","lines":[
+  {"s":"caregiver","en":"Mr. Wang, would you like to take a shower now? The water is already warm.","zh":"王伯伯，您现在想洗个澡吗？水已经调好温度了。","yue":"王伯，你而家想唔想沖個涼呀？啲水已經調好溫度喇。"},
+  {"s":"client","en":"Okay, but I'm afraid of slipping in the bathroom.","zh":"好啊，不过我怕在浴室里滑倒。","yue":"好呀，不過我驚喺浴室跣親。"},
+  {"s":"caregiver","en":"Don't worry. I've put down the non-slip mat, and you can sit on the shower chair. Hold onto the grab bar and I'll be right beside you.","zh":"别担心，我已经铺好了防滑垫，您可以坐在洗澡椅上。扶着扶手，我会一直在您旁边。","yue":"唔使驚，我已經鋪好防滑墊，你可以坐喺沖涼櫈度。扶住扶手，我會一直喺你身邊㗎。"},
+  {"s":"client","en":"Is the water too hot?","zh":"水会不会太烫？","yue":"啲水會唔會太熱呀？"},
+  {"s":"caregiver","en":"Let me test it on your hand first. Tell me if it feels too hot or too cold, and I'll adjust it right away.","zh":"我先在您手上试一下水温。如果觉得太烫或者太凉，就告诉我，我马上调整。","yue":"我喺你隻手度試吓水溫先。如果覺得太熱或者太凍，就話俾我知，我即刻調。"}
+ ]},
+ {"id":"meal","title":"Meal preparation & dietary needs","lines":[
+  {"s":"caregiver","en":"Mrs. Chen, what would you like for lunch today? I can make steamed fish with vegetables.","zh":"陈阿姨，今天中午想吃什么？我可以给您做清蒸鱼和青菜。","yue":"陳太，今日晏晝想食咩呀？我可以整蒸魚同埋炒菜俾你。"},
+  {"s":"client","en":"That sounds good, but the doctor said I should eat less salt.","zh":"听起来不错，不过医生说我要少吃盐。","yue":"聽落唔錯，不過醫生話我要食少啲鹽。"},
+  {"s":"caregiver","en":"Right, I'll use just a little soy sauce and some ginger and scallions for flavor. And brown rice instead of white rice is better for your blood sugar.","zh":"对，我只放一点点酱油，用姜和葱来提味。主食换成糙米饭，对您的血糖比较好。","yue":"係呀，我只會落少少豉油，用薑同葱嚟調味。白飯換做糙米飯，對你啲血糖好啲。"},
+  {"s":"client","en":"Can I have some soup too?","zh":"可以再来一碗汤吗？","yue":"可唔可以再飲碗湯呀？"},
+  {"s":"caregiver","en":"Of course. I'll make a light winter melon soup. Please drink plenty of water in the afternoon too.","zh":"当然可以，我给您煮一碗清淡的冬瓜汤。下午也要记得多喝水哦。","yue":"梗係得啦，我煲碗清淡嘅冬瓜湯俾你。下晝都要記得飲多啲水呀。"}
+ ]},
+ {"id":"mobility","title":"Walking & fall prevention","lines":[
+  {"s":"caregiver","en":"Mr. Wang, the weather is nice today. Shall we take a short walk?","zh":"王伯伯，今天天气很好，我们出去散散步好吗？","yue":"王伯，今日天氣好好，我哋出去行吓好唔好？"},
+  {"s":"client","en":"My legs feel weak. I'm worried I'll fall.","zh":"我腿没什么力气，怕会摔倒。","yue":"我對腳冇乜力，驚會跌親。"},
+  {"s":"caregiver","en":"Let's use your walker. Stand up slowly. Sit at the edge of the bed for a moment first so you don't get dizzy.","zh":"我们用助行器。慢慢站起来，先在床边坐一会儿，免得头晕。","yue":"我哋用助行架啦。慢慢企起身，喺床邊坐一陣先，費事頭暈。"},
+  {"s":"client","en":"Okay, I'm standing. Walk a little slower, please.","zh":"好，我站起来了。你走慢一点。","yue":"好，我企起身喇。你行慢少少啦。"},
+  {"s":"caregiver","en":"No problem. I'm holding your arm. If you feel tired at any point, tell me and we'll sit down and rest.","zh":"没问题，我扶着您的手臂。如果觉得累了，随时告诉我，我们坐下来休息。","yue":"冇問題，我扶住你隻手。如果覺得攰，隨時話俾我知，我哋坐低抖吓。"}
+ ]},
+ {"id":"unwell","title":"Client feels unwell","lines":[
+  {"s":"client","en":"Lily, I suddenly feel dizzy, and my chest feels a bit tight.","zh":"丽丽，我突然觉得头很晕，胸口也有点闷。","yue":"Lily，我突然覺得好頭暈，個心口仲有啲翳。"},
+  {"s":"caregiver","en":"Mrs. Chen, please sit down slowly and don't move. Is the tightness getting worse?","zh":"陈阿姨，您先慢慢坐下，不要动。胸口闷得越来越厉害吗？","yue":"陳太，你慢慢坐低先，唔好郁。個心口係咪越嚟越翳？"},
+  {"s":"client","en":"It's a little better, but I still feel weak.","zh":"好一点了，但还是没力气。","yue":"好少少喇，不過都係冇力。"},
+  {"s":"caregiver","en":"I'm going to check your blood pressure and call the nurse at the agency right away. If the chest pain comes back, I will call 911 immediately.","zh":"我现在帮您量血压，马上打电话给护理机构的护士。如果胸口再痛，我会立刻打九一一。","yue":"我而家幫你度血壓，即刻打電話俾護理公司嘅護士。如果個心口再痛，我會即刻打九一一。"},
+  {"s":"caregiver","en":"I'll also let your daughter know what happened. I'll stay right here with you.","zh":"我也会通知您的女儿。我会一直陪在您身边。","yue":"我都會通知你個女。我會一直喺度陪住你。"}
+ ]},
+ {"id":"schedule-change","title":"Schedule change call with family","lines":[
+  {"s":"family","en":"Hello, this is Mr. Wang's daughter. His caregiver hasn't arrived yet this morning.","zh":"您好，我是王伯伯的女儿。今天早上护理员还没有到。","yue":"你好，我係王伯個女。今朝個護理員仲未到。"},
+  {"s":"caregiver","en":"Thank you for calling. I'm sorry for the wait. His regular caregiver is sick today, so we've arranged a replacement.","zh":"谢谢您来电，很抱歉让您久等了。他平时的护理员今天生病了，我们已经安排了替班的护理员。","yue":"多謝你打嚟，唔好意思要你等。佢平時個護理員今日病咗，我哋已經安排咗另一位護理員頂更。"},
+  {"s":"family","en":"When will the new caregiver arrive? My father needs to take his medicine at ten.","zh":"新的护理员什么时候能到？我爸爸十点要吃药。","yue":"新嗰個護理員幾點到呀？我老豆十點要食藥㗎。"},
+  {"s":"caregiver","en":"She will arrive at nine-thirty. She speaks Mandarin and Cantonese, and I've already given her his care plan and medication schedule.","zh":"她九点半会到。她会说普通话和粤语，我已经把您父亲的护理计划和服药时间都交给她了。","yue":"佢九點半會到。佢識講普通話同廣東話，我已經將你老豆嘅護理計劃同食藥時間交咗俾佢。"},
+  {"s":"family","en":"Okay, thank you. Please text me when she arrives.","zh":"好的，谢谢。她到了请发短信告诉我。","yue":"好，唔該晒。佢到咗麻煩你send個短訊俾我。"}
+ ]},
+ {"id":"end-of-visit","title":"End of visit & next appointment","lines":[
+  {"s":"caregiver","en":"Mr. Wang, my shift is almost over. Today you took all your medicine, ate lunch, and we walked for twenty minutes.","zh":"王伯伯，我快下班了。今天您按时吃了药，吃了午饭，我们还散步了二十分钟。","yue":"王伯，我就快放工喇。今日你準時食咗藥，食咗晏晝飯，我哋仲行咗二十分鐘。"},
+  {"s":"client","en":"Thank you, Lily. When are you coming back?","zh":"谢谢你，丽丽。你什么时候再来？","yue":"多謝你呀Lily。你幾時再嚟呀？"},
+  {"s":"caregiver","en":"I'll be back tomorrow morning at nine. I've left a glass of water and your phone next to your chair.","zh":"我明天早上九点再来。我在您椅子旁边放了一杯水和您的手机。","yue":"我聽朝九點再嚟。我喺你張櫈隔籬放咗杯水同埋你部電話。"},
+  {"s":"client","en":"Good, that's very thoughtful.","zh":"好，你想得真周到。","yue":"好呀，你真係好細心。"},
+  {"s":"caregiver","en":"If you need anything tonight, please call the agency hotline. Take care, see you tomorrow!","zh":"今天晚上如果有什么需要，请打护理机构的热线电话。您保重，明天见！","yue":"今晚如果有咩需要，記得打護理公司嘅熱線。你保重，聽日見！"}
+ ]}
+]
