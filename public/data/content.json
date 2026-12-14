@@ -1,0 +1,634 @@
+{
+ "speakers": {
+  "agent": {
+   "en": "AI coordinator (Xiao An)",
+   "zh": "辅导员小安",
+   "yue": "協調員小安"
+  },
+  "caregiver": {
+   "en": "Caregiver",
+   "zh": "护理员",
+   "yue": "護理員"
+  },
+  "supervisor": {
+   "en": "Agency supervisor",
+   "zh": "机构经理",
+   "yue": "機構經理"
+  },
+  "client": {
+   "en": "Client",
+   "zh": "客户",
+   "yue": "客人"
+  },
+  "family": {
+   "en": "Family member",
+   "zh": "家属",
+   "yue": "家屬"
+  },
+  "coordinator": {
+   "en": "Coordinator",
+   "zh": "协调员",
+   "yue": "協調員"
+  }
+ },
+ "sections": [
+  {
+   "id": "coordination",
+   "title": "Care coordination calls",
+   "subtitle": "Based on ATD Home Health workflows: EVV clock-in and clock-out, attestations, paper timesheets, escalations and inbound caregiver calls. Names are fictional.",
+   "scenarios": [
+    {
+     "id": "cc-missed-clockin",
+     "title": "Missed EVV clock-in",
+     "desc": "AI coordinator calls a caregiver whose visit has no clock-in.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hi Meiling, this is Coordinator An from ATD Home Health. The system shows no clock-in yet for your 9 AM shift at Mrs. Liu's home in Flushing. Have you arrived?",
+       "zh": "美玲您好，我是ATD Home Health的辅导员小安。系统显示您今天上午九点在法拉盛刘女士家的班次还没有打卡。请问您已经到了吗？",
+       "yue": "美玲你好，我係ATD Home Health嘅協調員小安。系統顯示你今日朝早九點喺法拉盛劉太屋企嘅更仲未打卡。請問你到咗未呀？"
+      },
+      {
+       "s": "caregiver",
+       "en": "Yes, I got here at nine. I was busy helping her with breakfast and forgot to clock in.",
+       "zh": "到了到了，我九点就到了，刚才忙着帮她吃早餐，忘记打卡了。",
+       "yue": "到咗到咗，我九點已經到咗，啱啱忙住幫佢食早餐，唔記得打卡。"
+      },
+      {
+       "s": "agent",
+       "en": "Understood. Please clock in by phone now. Since you are clocking in late, please clock out a little later too, so the hours are complete.",
+       "zh": "明白。请您现在用电话打卡签到。因为签到晚了，下班时也请相应晚一点签退，这样工时记录才完整。",
+       "yue": "明白。麻煩你而家用電話打卡簽到。因為簽到遲咗，收工嗰陣都請你相應遲啲簽退，咁工時記錄先會齊全。"
+      },
+      {
+       "s": "caregiver",
+       "en": "OK, I'll do it right now. So I'll clock out at 3:15 this afternoon, is that alright?",
+       "zh": "好的，我现在就打。那我下午三点十五分再签退，可以吗？",
+       "yue": "好呀，我而家即刻打。咁我下晝三點十五分先簽退，得唔得呀？"
+      },
+      {
+       "s": "agent",
+       "en": "Yes. I'll note that you arrived at nine and send it to the coordinator for review. Thank you, Meiling.",
+       "zh": "可以。我会在记录里注明您九点已经到岗，交给协调员审核。谢谢您，美玲，辛苦了。",
+       "yue": "得。我會喺記錄度註明你九點已經到咗，交俾協調員審核。多謝你，美玲，辛苦晒。"
+      }
+     ]
+    },
+    {
+     "id": "cc-shift-reminder",
+     "title": "Shift reminder with EVV instructions",
+     "desc": "AI coordinator confirms identity and reminds a caregiver about today's shift.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hello, this is Coordinator An from ATD Home Health. Am I speaking with Huang Xiuying?",
+       "zh": "您好，我是ATD Home Health的辅导员小安。请问您是黄秀英吗？",
+       "yue": "你好，我係ATD Home Health嘅協調員小安。請問你係咪黃秀英呀？"
+      },
+      {
+       "s": "caregiver",
+       "en": "Yes, that's me.",
+       "zh": "对，是我。",
+       "yue": "係，係我。"
+      },
+      {
+       "s": "agent",
+       "en": "A reminder that you have a shift today from 11 AM to 4 PM on 158th Street in Flushing, caring for Mr. Zhang. He has limited mobility and needs help walking.",
+       "zh": "提醒您今天上午十一点到下午四点有一个班次，在法拉盛158街，为张先生提供护理。客户行动不便，需要协助走动。",
+       "yue": "提提你今日朝早十一點到下晝四點有一更，喺法拉盛158街，照顧張生。客人行動唔方便，要扶住佢行。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Got it. I'm leaving at 10:30.",
+       "zh": "好，我知道，我十点半就出门。",
+       "yue": "好，我知道，我十點半就出門。"
+      },
+      {
+       "s": "agent",
+       "en": "Please clock in as soon as you arrive. If you clock in late, please clock out later to match. Thank you for your service.",
+       "zh": "到了以后请马上打卡签到。如果签到晚了，请相应晚些签退。谢谢您的服务，再见。",
+       "yue": "到咗之後請即刻打卡簽到。如果簽到遲咗，請相應遲啲簽退。多謝你嘅服務，拜拜。"
+      }
+     ]
+    },
+    {
+     "id": "cc-clockout-verify",
+     "title": "Clock-out time verification",
+     "desc": "AI coordinator confirms a missing clock-out time for coordinator review.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hello, is this Chen Xiulan? This is Coordinator An from ATD Home Health.",
+       "zh": "您好，请问是陈秀兰吗？我是ATD Home Health的辅导员小安。",
+       "yue": "你好，請問係咪陳秀蘭呀？我係ATD Home Health嘅協調員小安。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Yes, what is it about?",
+       "zh": "是我，什么事？",
+       "yue": "係我，咩事呀？"
+      },
+      {
+       "s": "agent",
+       "en": "Your November 17 visit for Mrs. Zhou in Brooklyn has no clock-out time. What time did you finish that day?",
+       "zh": "关于您十一月十七日在布鲁克林为周女士的访视，系统里没有签退时间。请问您那天是几点下班的？",
+       "yue": "關於你十一月十七號喺布魯克林照顧周太嗰次，系統入面冇簽退時間。請問你嗰日幾點收工呀？"
+      },
+      {
+       "s": "caregiver",
+       "en": "I left at 1 PM. My phone had no signal, so I couldn't clock out.",
+       "zh": "那天我是下午一点下班的，走的时候电话没信号，打不了卡。",
+       "yue": "嗰日我下晝一點收工，走嗰陣電話冇訊號，打唔到卡。"
+      },
+      {
+       "s": "agent",
+       "en": "OK, I've recorded a 1 PM clock-out for November 17 and will send it to the coordinator for review. Next time, please let us know right away. Goodbye.",
+       "zh": "好的，我记录下来：十一月十七日，下午一点签退，会交给协调员审核。下次如果打不了卡，请马上通知我们。再见。",
+       "yue": "好，我記低咗：十一月十七號，下晝一點簽退，會交俾協調員審核。下次如果打唔到卡，請即刻通知我哋。拜拜。"
+      }
+     ]
+    },
+    {
+     "id": "cc-paper-timesheet",
+     "title": "Paper timesheet photo request",
+     "desc": "AI coordinator asks for a clear photo of a paper work order.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hi Lihua, this is Coordinator An from ATD Home Health. Your November 4 visit for Mr. Qiu in Jamaica, 9 AM to 3 PM, still has no clock-in time.",
+       "zh": "丽华您好，我是ATD Home Health的辅导员小安。关于您十一月四日在牙买加为邱先生上午九点到下午三点的访视，记录中还没有打卡时间。",
+       "yue": "麗華你好，我係ATD Home Health嘅協調員小安。關於你十一月四號喺牙買加照顧邱生，朝早九點到下晝三點嗰次，記錄入面仲未有打卡時間。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Phone clock-in wasn't working that day, so I used a paper work order.",
+       "zh": "那天电话打卡用不了，我用的是纸质工单。",
+       "yue": "嗰日電話打卡用唔到，我用咗紙本工單。"
+      },
+      {
+       "s": "agent",
+       "en": "Understood. Please reply to our text with a clear photo of the work order. The date, times and client signature must be readable.",
+       "zh": "明白。请您回复我们刚发的短信，拍一张清晰的工单照片发过来，要能看清日期、时间和客户签名。",
+       "yue": "明白。麻煩你回覆我哋啱啱send嘅短訊，影一張清楚嘅工單相，要睇得清日期、時間同客人簽名。"
+      },
+      {
+       "s": "caregiver",
+       "en": "OK, I'll take the photo when I get home tonight.",
+       "zh": "好的，我今天晚上回家就拍。",
+       "yue": "好呀，我今晚返到屋企就影。"
+      },
+      {
+       "s": "agent",
+       "en": "Thank you. Once we receive it, we'll pass it to the ATD team, so your pay won't be affected.",
+       "zh": "谢谢。收到照片后，我们会转交ATD团队处理，这样不会影响您的工资。",
+       "yue": "多謝。收到相之後，我哋會交俾ATD團隊處理，咁就唔會影響你人工。"
+      }
+     ]
+    },
+    {
+     "id": "cc-attestation",
+     "title": "Visit attestation signature follow-up",
+     "desc": "AI coordinator follows up on an unsigned visit attestation form.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hi Meiling, this is Coordinator An from ATD Home Health. Your November 9 visit needs a signed attestation form. We sent the signing link three days ago, but haven't received it.",
+       "zh": "美玲您好，我是ATD Home Health的辅导员小安。十一月九日的访视需要您签一份到访确认书。我们三天前发了签名链接，但还没有收到签名。",
+       "yue": "美玲你好，我係ATD Home Health嘅協調員小安。十一月九號嗰次探訪要你簽一份到訪確認書。我哋三日前send咗簽名連結，但係仲未收到簽名。"
+      },
+      {
+       "s": "caregiver",
+       "en": "I saw the text, but the link won't open anymore.",
+       "zh": "我看到短信了，但是链接好像打不开了。",
+       "yue": "我見到短訊，但係條連結好似開唔到。"
+      },
+      {
+       "s": "agent",
+       "en": "The link is valid for three days and has expired. I'm sending you a new one now. Please sign it today.",
+       "zh": "链接的有效期是三天，已经过期了。我现在给您重新发一个新链接，请您今天之内签好。",
+       "yue": "條連結有效期係三日，已經過咗期。我而家send過條新嘅俾你，麻煩你今日之內簽好。"
+      },
+      {
+       "s": "caregiver",
+       "en": "How do I sign it?",
+       "zh": "那我要怎么签？",
+       "yue": "咁我點樣簽呀？"
+      },
+      {
+       "s": "agent",
+       "en": "Open the link, check the visit date and times, sign at the bottom with your finger, and tap Submit. The coordinator is notified automatically.",
+       "zh": "打开链接，确认访视日期和时间，在最下面用手指签名，再按提交就可以了。签好以后系统会自动通知协调员。",
+       "yue": "打開條連結，核對探訪日期同時間，喺最底用手指簽名，再㩒提交就得。簽好之後系統會自動通知協調員。"
+      }
+     ]
+    },
+    {
+     "id": "cc-escalation",
+     "title": "Escalating a missed visit to the agency",
+     "desc": "AI coordinator escalates an unanswered missed clock-in to an agency supervisor.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hello Manager Li, this is Coordinator An from ATD Home Health. I'm calling about an urgent issue.",
+       "zh": "李经理您好，我是ATD Home Health的辅导员小安，有一个紧急情况需要通知您。",
+       "yue": "李經理你好，我係ATD Home Health嘅協調員小安，有件緊急事要通知你。"
+      },
+      {
+       "s": "supervisor",
+       "en": "Go ahead.",
+       "zh": "好，你说。",
+       "yue": "好，你講。"
+      },
+      {
+       "s": "agent",
+       "en": "Caregiver Zhang Li has not clocked in for her 9 AM shift at Mrs. Liu's home in Flushing. Two texts and one call have gone unanswered.",
+       "zh": "护理员张丽今天上午九点在法拉盛刘女士家的班次，到现在还没有打卡签到。我们发了两条短信，打了一次电话，都没有回复。",
+       "yue": "護理員張麗今日朝早九點喺法拉盛劉太屋企嗰更，到而家都未打卡簽到。我哋send咗兩條短訊，打咗一次電話，都冇回覆。"
+      },
+      {
+       "s": "supervisor",
+       "en": "Got it. I'll call her now. If I can't reach her, I'll send another caregiver.",
+       "zh": "知道了。我马上联系她，找不到的话就安排其他人过去。",
+       "yue": "知道。我即刻搵佢，搵唔到就安排第二個過去。"
+      },
+      {
+       "s": "agent",
+       "en": "Thank you. The details are in the ATD Home Health portal. I'll log your follow-up. Goodbye.",
+       "zh": "谢谢您。详细信息已经放在ATD Home Health系统里，我会把您的处理记录在案。再见。",
+       "yue": "多謝你。詳細資料已經放咗喺ATD Home Health系統入面，我會記錄低你嘅跟進。拜拜。"
+      }
+     ]
+    },
+    {
+     "id": "cc-schedule-discrepancy",
+     "title": "Caregiver reports a shift time change",
+     "desc": "Inbound call: a caregiver's schedule in the system doesn't match her new hours.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hello Xiuying, this is Coordinator An from ATD Home Health. How can I help you today?",
+       "zh": "您好，秀英。我是ATD Home Health的辅导员小安。今天有什么可以帮您？",
+       "yue": "你好，秀英。我係ATD Home Health嘅協調員小安。今日有咩可以幫到你？"
+      },
+      {
+       "s": "caregiver",
+       "en": "My shift was changed to 5:30 to 9:30, but the clock-in system still shows 5 to 9.",
+       "zh": "我的班次改成五点半到九点半了，可是打卡系统里还是五点到九点。",
+       "yue": "我嘅更改咗做五點半到九點半，但係打卡系統仲係五點到九點。"
+      },
+      {
+       "s": "agent",
+       "en": "I see the record still shows 5 PM to 9 PM. Who changed it for you, and when?",
+       "zh": "我这边看到的记录确实还是下午五点到晚上九点。请问是哪位协调员帮您改的？什么时候改的？",
+       "yue": "我呢邊見到記錄的確仲係下晝五點到夜晚九點。請問係邊位協調員幫你改嘅？幾時改㗎？"
+      },
+      {
+       "s": "caregiver",
+       "en": "Ms. Wang changed it two weeks ago.",
+       "zh": "两个礼拜前，王小姐帮我改的。",
+       "yue": "兩個禮拜前，王小姐幫我改嘅。"
+      },
+      {
+       "s": "agent",
+       "en": "OK. I'll note this so the team can verify and update your shift. They'll confirm with you at this number. Thank you.",
+       "zh": "好的。我会把这个情况记录下来，让团队核实并更新您的班次时间，再用这个号码跟您确认。谢谢您。",
+       "yue": "好。我會記錄低，等團隊核實同更新你嘅更份時間，再打呢個號碼同你確認。多謝你。"
+      }
+     ]
+    },
+    {
+     "id": "cc-payroll-question",
+     "title": "Payroll question routed to the office",
+     "desc": "Inbound call: a caregiver asks about pay and the request is passed to the team.",
+     "lines": [
+      {
+       "s": "agent",
+       "en": "Hello Azhen, this is Coordinator An from ATD Home Health. How can I help you today?",
+       "zh": "您好，阿珍。我是ATD Home Health的辅导员小安。今天有什么可以帮您？",
+       "yue": "你好，阿珍。我係ATD Home Health嘅協調員小安。今日有咩可以幫到你？"
+      },
+      {
+       "s": "caregiver",
+       "en": "Why is my paycheck this period smaller than last time?",
+       "zh": "我想问一下，我这期的工资怎么比上期少了？",
+       "yue": "我想問吓，點解我今期人工少過上期嘅？"
+      },
+      {
+       "s": "agent",
+       "en": "I can't confirm pay amounts myself. I'll pass your question to the payroll team. Would you like a call or a text back?",
+       "zh": "关于工资的具体数额，我这边没办法直接确认。我会把您的问题转给薪资团队。您希望他们打电话还是发短信联系您？",
+       "yue": "人工嘅具體數目，我呢邊冇辦法直接確認。我會將你嘅問題轉交薪金團隊。你想佢哋打電話定send短訊俾你？"
+      },
+      {
+       "s": "caregiver",
+       "en": "A text to this number is fine.",
+       "zh": "发短信就行，就发到这个号码。",
+       "yue": "send短訊就得，send去呢個號碼。"
+      },
+      {
+       "s": "agent",
+       "en": "Noted: you'd like to know why this period's pay changed, with a text reply to this number. Thank you for your service.",
+       "zh": "好的，我记下了：您想了解这期工资的金额变化，希望用短信回复到这个号码。谢谢您的服务，再见。",
+       "yue": "好，我記低咗：你想了解今期人工點解唔同，想用短訊回覆去呢個號碼。多謝你嘅服務，拜拜。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caregiver",
+   "title": "Extra: caregiver and client interactions",
+   "subtitle": "Everyday conversations during a home care visit.",
+   "scenarios": [
+    {
+     "id": "morning-checkin",
+     "title": "Morning greeting & wellness check",
+     "lines": [
+      {
+       "s": "caregiver",
+       "en": "Good morning, Mr. Wang! I'm Lily, your caregiver today. How are you feeling?",
+       "zh": "王伯伯，早上好！我是今天来照顾您的护理员丽丽。您今天感觉怎么样？",
+       "yue": "王伯，早晨！我係今日嚟照顧你嘅護理員Lily。你今日覺得點呀？"
+      },
+      {
+       "s": "client",
+       "en": "Morning. I didn't sleep very well last night. My back is a little sore.",
+       "zh": "早上好。我昨晚睡得不太好，腰有点酸。",
+       "yue": "早晨。我琴晚瞓得唔係幾好，條腰有啲痠。"
+      },
+      {
+       "s": "caregiver",
+       "en": "I'm sorry to hear that. Let me check your blood pressure and temperature first, okay?",
+       "zh": "听到您不舒服，我很担心。我先帮您量一下血压和体温，好吗？",
+       "yue": "聽到你唔舒服，我好擔心呀。我幫你度吓血壓同埋體溫先，好唔好？"
+      },
+      {
+       "s": "client",
+       "en": "Okay, go ahead.",
+       "zh": "好的，你量吧。",
+       "yue": "好呀，你度啦。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Your blood pressure is 130 over 80, and your temperature is normal. After breakfast, I'll help you do some gentle stretches.",
+       "zh": "您的血压是一百三十，八十，体温也正常。吃完早餐以后，我陪您做一些轻松的伸展运动。",
+       "yue": "你個血壓係一百三十，八十，體溫都正常。食完早餐之後，我陪你做啲輕鬆嘅伸展運動。"
+      }
+     ]
+    },
+    {
+     "id": "medication",
+     "title": "Medication reminder",
+     "lines": [
+      {
+       "s": "caregiver",
+       "en": "Mrs. Chen, it's nine o'clock. Time to take your morning medicine.",
+       "zh": "陈阿姨，现在九点了，该吃早上的药了。",
+       "yue": "陳太，而家九點喇，夠鐘食朝早嘅藥喇。"
+      },
+      {
+       "s": "client",
+       "en": "Which ones do I take this morning?",
+       "zh": "我早上要吃哪几种药呀？",
+       "yue": "我朝早要食邊幾隻藥呀？"
+      },
+      {
+       "s": "caregiver",
+       "en": "One blood pressure pill and one diabetes pill. Please take them with a full glass of water.",
+       "zh": "一粒降血压的药，还有一粒糖尿病的药。请用一整杯温水送服。",
+       "yue": "一粒降血壓藥，仲有一粒糖尿病藥。記得飲一杯暖水送藥呀。"
+      },
+      {
+       "s": "client",
+       "en": "I think I already took the blood pressure pill earlier.",
+       "zh": "我好像刚才已经吃过降血压的药了。",
+       "yue": "我好似頭先已經食咗粒降血壓藥喇。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Let me check your pill organizer. The Monday morning slot is still full, so you haven't taken it yet. Don't worry, I'll record it in your log.",
+       "zh": "我看一下您的药盒。星期一早上的格子还是满的，所以您还没吃。别担心，我会记录在护理日志里。",
+       "yue": "我睇吓你個藥盒先。星期一朝早嗰格仲係滿嘅，即係你未食。唔使擔心，我會記低喺護理紀錄度。"
+      }
+     ]
+    },
+    {
+     "id": "bathing",
+     "title": "Bathing & personal care",
+     "lines": [
+      {
+       "s": "caregiver",
+       "en": "Mr. Wang, would you like to take a shower now? The water is already warm.",
+       "zh": "王伯伯，您现在想洗个澡吗？水已经调好温度了。",
+       "yue": "王伯，你而家想唔想沖個涼呀？啲水已經調好溫度喇。"
+      },
+      {
+       "s": "client",
+       "en": "Okay, but I'm afraid of slipping in the bathroom.",
+       "zh": "好啊，不过我怕在浴室里滑倒。",
+       "yue": "好呀，不過我驚喺浴室跣親。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Don't worry. I've put down the non-slip mat, and you can sit on the shower chair. Hold onto the grab bar and I'll be right beside you.",
+       "zh": "别担心，我已经铺好了防滑垫，您可以坐在洗澡椅上。扶着扶手，我会一直在您旁边。",
+       "yue": "唔使驚，我已經鋪好防滑墊，你可以坐喺沖涼櫈度。扶住扶手，我會一直喺你身邊㗎。"
+      },
+      {
+       "s": "client",
+       "en": "Is the water too hot?",
+       "zh": "水会不会太烫？",
+       "yue": "啲水會唔會太熱呀？"
+      },
+      {
+       "s": "caregiver",
+       "en": "Let me test it on your hand first. Tell me if it feels too hot or too cold, and I'll adjust it right away.",
+       "zh": "我先在您手上试一下水温。如果觉得太烫或者太凉，就告诉我，我马上调整。",
+       "yue": "我喺你隻手度試吓水溫先。如果覺得太熱或者太凍，就話俾我知，我即刻調。"
+      }
+     ]
+    },
+    {
+     "id": "meal",
+     "title": "Meal preparation & dietary needs",
+     "lines": [
+      {
+       "s": "caregiver",
+       "en": "Mrs. Chen, what would you like for lunch today? I can make steamed fish with vegetables.",
+       "zh": "陈阿姨，今天中午想吃什么？我可以给您做清蒸鱼和青菜。",
+       "yue": "陳太，今日晏晝想食咩呀？我可以整蒸魚同埋炒菜俾你。"
+      },
+      {
+       "s": "client",
+       "en": "That sounds good, but the doctor said I should eat less salt.",
+       "zh": "听起来不错，不过医生说我要少吃盐。",
+       "yue": "聽落唔錯，不過醫生話我要食少啲鹽。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Right, I'll use just a little soy sauce and some ginger and scallions for flavor. And brown rice instead of white rice is better for your blood sugar.",
+       "zh": "对，我只放一点点酱油，用姜和葱来提味。主食换成糙米饭，对您的血糖比较好。",
+       "yue": "係呀，我只會落少少豉油，用薑同葱嚟調味。白飯換做糙米飯，對你啲血糖好啲。"
+      },
+      {
+       "s": "client",
+       "en": "Can I have some soup too?",
+       "zh": "可以再来一碗汤吗？",
+       "yue": "可唔可以再飲碗湯呀？"
+      },
+      {
+       "s": "caregiver",
+       "en": "Of course. I'll make a light winter melon soup. Please drink plenty of water in the afternoon too.",
+       "zh": "当然可以，我给您煮一碗清淡的冬瓜汤。下午也要记得多喝水哦。",
+       "yue": "梗係得啦，我煲碗清淡嘅冬瓜湯俾你。下晝都要記得飲多啲水呀。"
+      }
+     ]
+    },
+    {
+     "id": "mobility",
+     "title": "Walking & fall prevention",
+     "lines": [
+      {
+       "s": "caregiver",
+       "en": "Mr. Wang, the weather is nice today. Shall we take a short walk?",
+       "zh": "王伯伯，今天天气很好，我们出去散散步好吗？",
+       "yue": "王伯，今日天氣好好，我哋出去行吓好唔好？"
+      },
+      {
+       "s": "client",
+       "en": "My legs feel weak. I'm worried I'll fall.",
+       "zh": "我腿没什么力气，怕会摔倒。",
+       "yue": "我對腳冇乜力，驚會跌親。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Let's use your walker. Stand up slowly. Sit at the edge of the bed for a moment first so you don't get dizzy.",
+       "zh": "我们用助行器。慢慢站起来，先在床边坐一会儿，免得头晕。",
+       "yue": "我哋用助行架啦。慢慢企起身，喺床邊坐一陣先，費事頭暈。"
+      },
+      {
+       "s": "client",
+       "en": "Okay, I'm standing. Walk a little slower, please.",
+       "zh": "好，我站起来了。你走慢一点。",
+       "yue": "好，我企起身喇。你行慢少少啦。"
+      },
+      {
+       "s": "caregiver",
+       "en": "No problem. I'm holding your arm. If you feel tired at any point, tell me and we'll sit down and rest.",
+       "zh": "没问题，我扶着您的手臂。如果觉得累了，随时告诉我，我们坐下来休息。",
+       "yue": "冇問題，我扶住你隻手。如果覺得攰，隨時話俾我知，我哋坐低抖吓。"
+      }
+     ]
+    },
+    {
+     "id": "unwell",
+     "title": "Client feels unwell",
+     "lines": [
+      {
+       "s": "client",
+       "en": "Lily, I suddenly feel dizzy, and my chest feels a bit tight.",
+       "zh": "丽丽，我突然觉得头很晕，胸口也有点闷。",
+       "yue": "Lily，我突然覺得好頭暈，個心口仲有啲翳。"
+      },
+      {
+       "s": "caregiver",
+       "en": "Mrs. Chen, please sit down slowly and don't move. Is the tightness getting worse?",
+       "zh": "陈阿姨，您先慢慢坐下，不要动。胸口闷得越来越厉害吗？",
+       "yue": "陳太，你慢慢坐低先，唔好郁。個心口係咪越嚟越翳？"
+      },
+      {
+       "s": "client",
+       "en": "It's a little better, but I still feel weak.",
+       "zh": "好一点了，但还是没力气。",
+       "yue": "好少少喇，不過都係冇力。"
+      },
+      {
+       "s": "caregiver",
+       "en": "I'm going to check your blood pressure and call the nurse at the agency right away. If the chest pain comes back, I will call 911 immediately.",
+       "zh": "我现在帮您量血压，马上打电话给护理机构的护士。如果胸口再痛，我会立刻打九一一。",
+       "yue": "我而家幫你度血壓，即刻打電話俾護理公司嘅護士。如果個心口再痛，我會即刻打九一一。"
+      },
+      {
+       "s": "caregiver",
+       "en": "I'll also let your daughter know what happened. I'll stay right here with you.",
+       "zh": "我也会通知您的女儿。我会一直陪在您身边。",
+       "yue": "我都會通知你個女。我會一直喺度陪住你。"
+      }
+     ]
+    },
+    {
+     "id": "schedule-change",
+     "title": "Schedule change call with family",
+     "lines": [
+      {
+       "s": "family",
+       "en": "Hello, this is Mr. Wang's daughter. His caregiver hasn't arrived yet this morning.",
+       "zh": "您好，我是王伯伯的女儿。今天早上护理员还没有到。",
+       "yue": "你好，我係王伯個女。今朝個護理員仲未到。"
+      },
+      {
+       "s": "coordinator",
+       "en": "Thank you for calling. I'm sorry for the wait. His regular caregiver is sick today, so we've arranged a replacement.",
+       "zh": "谢谢您来电，很抱歉让您久等了。他平时的护理员今天生病了，我们已经安排了替班的护理员。",
+       "yue": "多謝你打嚟，唔好意思要你等。佢平時個護理員今日病咗，我哋已經安排咗另一位護理員頂更。"
+      },
+      {
+       "s": "family",
+       "en": "When will the new caregiver arrive? My father needs to take his medicine at ten.",
+       "zh": "新的护理员什么时候能到？我爸爸十点要吃药。",
+       "yue": "新嗰個護理員幾點到呀？我老豆十點要食藥㗎。"
+      },
+      {
+       "s": "coordinator",
+       "en": "She will arrive at nine-thirty. She speaks Mandarin and Cantonese, and I've already given her his care plan and medication schedule.",
+       "zh": "她九点半会到。她会说普通话和粤语，我已经把您父亲的护理计划和服药时间都交给她了。",
+       "yue": "佢九點半會到。佢識講普通話同廣東話，我已經將你老豆嘅護理計劃同食藥時間交咗俾佢。"
+      },
+      {
+       "s": "family",
+       "en": "Okay, thank you. Please text me when she arrives.",
+       "zh": "好的，谢谢。她到了请发短信告诉我。",
+       "yue": "好，唔該晒。佢到咗麻煩你send個短訊俾我。"
+      }
+     ]
+    },
+    {
+     "id": "end-of-visit",
+     "title": "End of visit & next appointment",
+     "lines": [
+      {
+       "s": "caregiver",
+       "en": "Mr. Wang, my shift is almost over. Today you took all your medicine, ate lunch, and we walked for twenty minutes.",
+       "zh": "王伯伯，我快下班了。今天您按时吃了药，吃了午饭，我们还散步了二十分钟。",
+       "yue": "王伯，我就快放工喇。今日你準時食咗藥，食咗晏晝飯，我哋仲行咗二十分鐘。"
+      },
+      {
+       "s": "client",
+       "en": "Thank you, Lily. When are you coming back?",
+       "zh": "谢谢你，丽丽。你什么时候再来？",
+       "yue": "多謝你呀Lily。你幾時再嚟呀？"
+      },
+      {
+       "s": "caregiver",
+       "en": "I'll be back tomorrow morning at nine. I've left a glass of water and your phone next to your chair.",
+       "zh": "我明天早上九点再来。我在您椅子旁边放了一杯水和您的手机。",
+       "yue": "我聽朝九點再嚟。我喺你張櫈隔籬放咗杯水同埋你部電話。"
+      },
+      {
+       "s": "client",
+       "en": "Good, that's very thoughtful.",
+       "zh": "好，你想得真周到。",
+       "yue": "好呀，你真係好細心。"
+      },
+      {
+       "s": "caregiver",
+       "en": "If you need anything tonight, please call the agency hotline. Take care, see you tomorrow!",
+       "zh": "今天晚上如果有什么需要，请打护理机构的热线电话。您保重，明天见！",
+       "yue": "今晚如果有咩需要，記得打護理公司嘅熱線。你保重，聽日見！"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
