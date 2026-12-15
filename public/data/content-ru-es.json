@@ -1,0 +1,722 @@
+{
+ "speakers": {
+  "agent": {
+   "en": "AI coordinator",
+   "ru": "Координатор Аня",
+   "es": "Coordinadora Ana"
+  },
+  "coordinator": {
+   "en": "Coordinator",
+   "ru": "Координатор",
+   "es": "Coordinadora"
+  },
+  "caregiver": {
+   "en": "Caregiver",
+   "ru": "Сиделка",
+   "es": "Cuidadora"
+  },
+  "supervisor": {
+   "en": "Agency supervisor",
+   "ru": "Руководитель агентства",
+   "es": "Supervisor de la agencia"
+  },
+  "client": {
+   "en": "Client",
+   "ru": "Клиент",
+   "es": "Cliente"
+  },
+  "family": {
+   "en": "Family member",
+   "ru": "Родственник",
+   "es": "Familiar"
+  }
+ },
+ "sections": [
+  {
+   "id": "coordination",
+   "title": "Care coordination calls",
+   "subtitle": "Based on ATD Home Health workflows: EVV clock-in and clock-out, attestations, paper timesheets, escalations and inbound caregiver calls. Names are fictional.",
+   "scenarios": [
+    {
+     "id": "cc-missed-clockin",
+     "title": "Missed EVV clock-in",
+     "desc": "AI coordinator calls a caregiver whose visit has no clock-in.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, Светлана, это координатор Аня из ATD Home Health. В системе нет отметки прихода на вашу смену в 9 утра у госпожи Петровой на Брайтон-Бич. Вы уже пришли?",
+       "ru_en": "Hello, Svetlana, this is Coordinator Anya from ATD Home Health. The system shows no clock-in yet for your 9 AM shift at Mrs. Petrova's home in Brighton Beach. Have you arrived?",
+       "es": "Hola María, habla la coordinadora Ana de ATD Home Health. El sistema muestra que todavía no has marcado la entrada para tu turno de las 9 en casa de la señora Rodríguez en Washington Heights. ¿Ya llegaste?",
+       "es_en": "Hi María, this is Coordinator Ana from ATD Home Health. The system shows you haven't clocked in yet for your 9 AM shift at Mrs. Rodríguez's home in Washington Heights. Have you arrived?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Да, я пришла к девяти. Я помогала ей с завтраком и забыла отметиться по телефону.",
+       "ru_en": "Yes, I got here at nine. I was helping her with breakfast and forgot to clock in by phone.",
+       "es": "Sí, llegué a las nueve. Estaba ayudándola con el desayuno y se me olvidó marcar la entrada.",
+       "es_en": "Yes, I got here at nine. I was helping her with breakfast and forgot to clock in."
+      },
+      {
+       "s": "agent",
+       "ru": "Поняла. Пожалуйста, отметьтесь по телефону сейчас. Так как вы отмечаетесь с опозданием, отметьтесь на выход чуть позже, чтобы часы были полными.",
+       "ru_en": "Understood. Please clock in by phone now. Since you are clocking in late, please clock out a little later too, so the hours are complete.",
+       "es": "Entiendo. Por favor, marca la entrada por teléfono ahora. Como vas a marcar tarde, recuerda salir un poco más tarde también, así completas las horas.",
+       "es_en": "Understood. Please clock in by phone now. Since you are clocking in late, please clock out a little later too, so the hours are complete."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Хорошо, сейчас сделаю. Тогда я отмечусь на выход в 15:15, это нормально?",
+       "ru_en": "OK, I'll do it right now. So I'll clock out at 3:15, is that alright?",
+       "es": "Está bien, lo hago ahora mismo. Entonces salgo a las 3:15 de la tarde, ¿está bien?",
+       "es_en": "OK, I'll do it right now. So I'll clock out at 3:15 this afternoon, is that alright?"
+      },
+      {
+       "s": "agent",
+       "ru": "Да, всё верно. Я отмечу, что вы пришли к девяти, и передам координатору на проверку. Спасибо, Светлана.",
+       "ru_en": "Yes, that's correct. I'll note that you arrived at nine and send it to the coordinator for review. Thank you, Svetlana.",
+       "es": "Sí. Voy a anotar que llegaste a las nueve y lo enviaré a la coordinadora para revisión. Gracias, María.",
+       "es_en": "Yes. I'll note that you arrived at nine and send it to the coordinator for review. Thank you, María."
+      }
+     ]
+    },
+    {
+     "id": "cc-shift-reminder",
+     "title": "Shift reminder with EVV instructions",
+     "desc": "AI coordinator confirms identity and reminds a caregiver about today's shift.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, это координатор Аня из ATD Home Health. Я говорю со Светланой?",
+       "ru_en": "Hello, this is Coordinator Anya from ATD Home Health. Am I speaking with Svetlana?",
+       "es": "Hola, le habla la coordinadora Ana de ATD Home Health. ¿Hablo con María López?",
+       "es_en": "Hello, this is Coordinator Ana from ATD Home Health. Am I speaking with María López?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Да, это я.",
+       "ru_en": "Yes, that's me.",
+       "es": "Sí, soy yo.",
+       "es_en": "Yes, that's me."
+      },
+      {
+       "s": "agent",
+       "ru": "Напоминаю, что у вас сегодня смена с 11 утра до 4 дня на Брайтон-Бич-авеню, вы ухаживаете за господином Коганом. У него ограниченная подвижность, нужна помощь при ходьбе.",
+       "ru_en": "Just a reminder, you have a shift today from 11 AM to 4 PM on Brighton Beach Avenue, caring for Mr. Kogan. He has limited mobility and needs help walking.",
+       "es": "Le recuerdo que hoy tiene un turno de 11 de la mañana a 4 de la tarde en la calle 158 en Washington Heights, cuidando al señor Peña. Él tiene movilidad limitada y necesita ayuda para caminar.",
+       "es_en": "Just a reminder that you have a shift today from 11 AM to 4 PM on 158th Street in Washington Heights, caring for Mr. Peña. He has limited mobility and needs help walking."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Поняла, выезжаю в 10:30.",
+       "ru_en": "Got it, I'm leaving at 10:30.",
+       "es": "Entendido. Salgo a las 10:30.",
+       "es_en": "Got it. I'm leaving at 10:30."
+      },
+      {
+       "s": "agent",
+       "ru": "Пожалуйста, отметьтесь по телефону, как только придёте. Если отметитесь позже, тогда и уход тоже отметьте позже. Спасибо за вашу работу.",
+       "ru_en": "Please clock in by phone as soon as you arrive. If you clock in late, please clock out later as well. Thank you for your work.",
+       "es": "Por favor, marque la entrada apenas llegue. Si marca tarde, recuerde marcar la salida más tarde para que coincida. Gracias por su trabajo.",
+       "es_en": "Please clock in as soon as you arrive. If you clock in late, please clock out later to match. Thank you for your work."
+      }
+     ]
+    },
+    {
+     "id": "cc-clockout-verify",
+     "title": "Clock-out time verification",
+     "desc": "AI coordinator confirms a missing clock-out time for coordinator review.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, это госпожа Петрова? Это координатор Аня из ATD Home Health.",
+       "ru_en": "Hello, is this Mrs. Petrova? This is Coordinator Anya from ATD Home Health.",
+       "es": "Hola, ¿hablo con Chen Xiulan? Le habla la coordinadora Ana de ATD Home Health.",
+       "es_en": "Hello, is this Chen Xiulan? This is Coordinator Ana from ATD Home Health."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Да, слушаю вас. В чём дело?",
+       "ru_en": "Yes, I’m listening. What’s this about?",
+       "es": "Sí, ¿en qué le puedo ayudar?",
+       "es_en": "Yes, how can I help you?"
+      },
+      {
+       "s": "agent",
+       "ru": "У вашей визита 17 ноября к госпоже Коган в Брайтон-Бич нет отметки ухода. В котором часу вы закончили работу в тот день?",
+       "ru_en": "Your November 17 visit for Mrs. Kogan in Brighton Beach has no clock-out time. What time did you finish that day?",
+       "es": "Su visita del 17 de noviembre para la señora Zhou en Brooklyn no tiene hora de salida registrada. ¿A qué hora terminó ese día?",
+       "es_en": "Your November 17 visit for Mrs. Zhou in Brooklyn has no clock-out time recorded. What time did you finish that day?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Я ушла в час дня. У меня не было сигнала на телефоне, поэтому не смогла отметиться по телефону.",
+       "ru_en": "I left at 1 PM. My phone had no signal, so I couldn’t clock out by phone.",
+       "es": "Salí a la 1 de la tarde. Mi teléfono no tenía señal y no pude marcar la salida.",
+       "es_en": "I left at 1 PM. My phone had no signal, so I couldn't clock out."
+      },
+      {
+       "s": "agent",
+       "ru": "Хорошо, я записала отметку ухода на 13:00 за 17 ноября и передам это координатору для проверки. В следующий раз, пожалуйста, сообщайте нам сразу. До свидания.",
+       "ru_en": "OK, I’ve recorded a 1 PM clock-out for November 17 and will send it to the coordinator for review. Next time, please let us know right away. Goodbye.",
+       "es": "De acuerdo, he registrado la salida a la 1 de la tarde para el 17 de noviembre y lo enviaré a la coordinadora para revisión. Por favor, avísenos de inmediato la próxima vez. Hasta luego.",
+       "es_en": "OK, I've recorded a 1 PM clock-out for November 17 and will send it to the coordinator for review. Next time, please let us know right away. Goodbye."
+      }
+     ]
+    },
+    {
+     "id": "cc-paper-timesheet",
+     "title": "Paper timesheet photo request",
+     "desc": "AI coordinator asks for a clear photo of a paper work order.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, Светлана, это координатор Аня из ATD Home Health. Ваш визит 4 ноября к господину Когану в Брайтон-Бич с 9 утра до 3 дня всё ещё без отметки прихода.",
+       "ru_en": "Hello, Svetlana, this is Coordinator Anya from ATD Home Health. Your November 4 visit for Mr. Kogan in Brighton Beach, 9 AM to 3 PM, still has no clock-in time.",
+       "es": "Hola María, habla la coordinadora Ana de ATD Home Health. Tu visita del 4 de noviembre para el señor Peña en el Bronx, de 9 a 3, todavía no tiene hora de entrada registrada.",
+       "es_en": "Hi María, this is Coordinator Ana from ATD Home Health. Your November 4 visit for Mr. Peña in the Bronx, 9 to 3, still has no clock-in time."
+      },
+      {
+       "s": "caregiver",
+       "ru": "В тот день не работала телефонная отметка, поэтому я заполнила бумажный табель.",
+       "ru_en": "The phone clock-in wasn't working that day, so I filled out a paper timesheet.",
+       "es": "Ese día no funcionaba el sistema para marcar la entrada por teléfono, así que usé una hoja de asistencia en papel.",
+       "es_en": "That day the phone clock-in system wasn’t working, so I used a paper timesheet."
+      },
+      {
+       "s": "agent",
+       "ru": "Поняла. Пожалуйста, ответьте на наше сообщение и пришлите чёткое фото табеля. Дата, время и подпись клиента должны быть хорошо видны.",
+       "ru_en": "Understood. Please reply to our message with a clear photo of the timesheet. The date, times, and client signature must be clearly visible.",
+       "es": "Entiendo. Por favor responde a nuestro mensaje con una foto clara de la hoja. La fecha, las horas y la firma del cliente deben verse bien.",
+       "es_en": "Understood. Please reply to our message with a clear photo of the sheet. The date, times, and client signature must be readable."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Хорошо, я сделаю фото, когда сегодня вечером приду домой.",
+       "ru_en": "Okay, I'll take the photo when I get home tonight.",
+       "es": "Está bien, tomo la foto cuando llegue a casa esta noche.",
+       "es_en": "OK, I’ll take the photo when I get home tonight."
+      },
+      {
+       "s": "agent",
+       "ru": "Спасибо. Как только мы получим фото, передадим его в команду ATD, чтобы это не повлияло на вашу оплату.",
+       "ru_en": "Thank you. Once we receive the photo, we'll send it to the ATD team so your pay won't be affected.",
+       "es": "Gracias. Cuando la recibamos, la pasamos al equipo de ATD para que tu pago no se retrase.",
+       "es_en": "Thank you. Once we receive it, we’ll send it to the ATD team so your pay won’t be delayed."
+      }
+     ]
+    },
+    {
+     "id": "cc-attestation",
+     "title": "Visit attestation signature follow-up",
+     "desc": "AI coordinator follows up on an unsigned visit attestation form.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, Светлана, это координатор Аня из ATD Home Health. Для вашего визита 9 ноября нужна подписанная форма подтверждения. Мы отправили ссылку для подписи три дня назад, но пока не получили ответ.",
+       "ru_en": "Hello, Svetlana, this is Coordinator Anya from ATD Home Health. Your November 9 visit needs a signed attestation form. We sent the signing link three days ago, but haven't received it yet.",
+       "es": "Hola, Sra. Rodríguez, le habla la coordinadora Ana de ATD Home Health. Su visita del 9 de noviembre necesita el formulario de confirmación firmado. Le enviamos el enlace para firmar hace tres días, pero no lo hemos recibido.",
+       "es_en": "Hello, Mrs. Rodríguez, this is Coordinator Ana from ATD Home Health. Your November 9 visit needs the confirmation form signed. We sent you the signing link three days ago, but haven't received it."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Я видела сообщение, но ссылка уже не открывается.",
+       "ru_en": "I saw the message, but the link doesn't open anymore.",
+       "es": "Vi el mensaje, pero el enlace ya no se abre.",
+       "es_en": "I saw the message, but the link doesn't open anymore."
+      },
+      {
+       "s": "agent",
+       "ru": "Ссылка действует три дня и уже истекла. Я сейчас отправлю вам новую. Пожалуйста, подпишите сегодня.",
+       "ru_en": "The link is valid for three days and has expired. I'm sending you a new one now. Please sign it today.",
+       "es": "El enlace solo es válido por tres días y ya expiró. Ahora mismo le mando uno nuevo. Por favor, fírmelo hoy.",
+       "es_en": "The link is only valid for three days and it's already expired. I'm sending you a new one right now. Please sign it today."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Как мне её подписать?",
+       "ru_en": "How do I sign it?",
+       "es": "¿Cómo lo firmo?",
+       "es_en": "How do I sign it?"
+      },
+      {
+       "s": "agent",
+       "ru": "Откройте ссылку, проверьте дату и время визита, подпишитесь внизу пальцем и нажмите 'Отправить'. Координатор получит уведомление автоматически.",
+       "ru_en": "Open the link, check the visit date and times, sign at the bottom with your finger, and tap Submit. The coordinator is notified automatically.",
+       "es": "Abra el enlace, revise la fecha y las horas de la visita, firme abajo con su dedo y toque Enviar. La coordinadora recibe la notificación automáticamente.",
+       "es_en": "Open the link, check the visit date and times, sign at the bottom with your finger, and tap Submit. The coordinator is notified automatically."
+      }
+     ]
+    },
+    {
+     "id": "cc-escalation",
+     "title": "Escalating a missed visit to the agency",
+     "desc": "AI coordinator escalates an unanswered missed clock-in to an agency supervisor.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, менеджер Светлана, это координатор Аня из ATD Home Health. Я звоню по срочному вопросу.",
+       "ru_en": "Hello Manager Svetlana, this is Coordinator Anya from ATD Home Health. I'm calling about an urgent issue.",
+       "es": "Hola, supervisora García, le habla la coordinadora Ana de ATD Home Health. La llamo por un asunto urgente.",
+       "es_en": "Hello Supervisor García, this is Coordinator Ana from ATD Home Health. I'm calling about an urgent issue."
+      },
+      {
+       "s": "supervisor",
+       "ru": "Слушаю вас.",
+       "ru_en": "Go ahead.",
+       "es": "Adelante.",
+       "es_en": "Go ahead."
+      },
+      {
+       "s": "agent",
+       "ru": "Сиделка Галина не отметилась по телефону на смену в 9 утра у госпожи Петровой в Брайтон-Бич. Два сообщения и один звонок остались без ответа.",
+       "ru_en": "Caregiver Galina has not clocked in by phone for her 9 AM shift at Mrs. Petrova's home in Brighton Beach. Two texts and one call have gone unanswered.",
+       "es": "La cuidadora María López no ha marcado la entrada para su turno de las 9 en casa de la señora Rodríguez en Washington Heights. Le envié dos mensajes y la llamé, pero no respondió.",
+       "es_en": "Caregiver María López has not clocked in for her 9 AM shift at Mrs. Rodríguez's home in Washington Heights. I sent her two texts and called her, but she didn't answer."
+      },
+      {
+       "s": "supervisor",
+       "ru": "Поняла. Сейчас ей позвоню. Если не дозвонюсь, отправлю другую сиделку.",
+       "ru_en": "Got it. I'll call her now. If I can't reach her, I'll send another caregiver.",
+       "es": "Entendido. La llamo ahora mismo. Si no logro comunicarme, envío a otra cuidadora.",
+       "es_en": "Got it. I'll call her right now. If I can't reach her, I'll send another caregiver."
+      },
+      {
+       "s": "agent",
+       "ru": "Спасибо. Вся информация есть в портале ATD Home Health. Я зафиксирую ваш ответ. До свидания.",
+       "ru_en": "Thank you. The details are in the ATD Home Health portal. I'll log your follow-up. Goodbye.",
+       "es": "Gracias. Los detalles están en el portal de ATD Home Health. Registraré su seguimiento. Hasta luego.",
+       "es_en": "Thank you. The details are in the ATD Home Health portal. I'll log your follow-up. Goodbye."
+      }
+     ]
+    },
+    {
+     "id": "cc-schedule-discrepancy",
+     "title": "Caregiver reports a shift time change",
+     "desc": "Inbound call: a caregiver's schedule in the system doesn't match her new hours.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, Светлана, это координатор Аня из ATD Home Health. Чем могу помочь?",
+       "ru_en": "Hello Svetlana, this is Coordinator Anya from ATD Home Health. How can I help you?",
+       "es": "Hola María, habla la coordinadora Ana de ATD Home Health. ¿En qué puedo ayudarte hoy?",
+       "es_en": "Hello María, this is Coordinator Ana from ATD Home Health. How can I help you today?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Мою смену поменяли на 5:30 до 9:30, но в системе для отметки прихода всё ещё стоит с 5 до 9.",
+       "ru_en": "My shift was changed to 5:30 to 9:30, but the clock-in system still shows 5 to 9.",
+       "es": "Mi turno cambió a las 5:30 a 9:30, pero el sistema para marcar la entrada todavía muestra de 5 a 9.",
+       "es_en": "My shift was changed to 5:30 to 9:30, but the clock-in system still shows 5 to 9."
+      },
+      {
+       "s": "agent",
+       "ru": "Вижу, в системе всё ещё указано с 5 вечера до 9 вечера. Кто и когда поменял вам смену?",
+       "ru_en": "I see the record still shows 5 PM to 9 PM. Who changed your shift, and when?",
+       "es": "Veo que el registro todavía muestra de 5 PM a 9 PM. ¿Quién te cambió el horario y cuándo fue?",
+       "es_en": "I see the record still shows 5 PM to 9 PM. Who changed it for you, and when?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Галина поменяла мне смену две недели назад.",
+       "ru_en": "Galina changed my shift two weeks ago.",
+       "es": "La señora Rodríguez lo cambió hace dos semanas.",
+       "es_en": "Ms. Rodríguez changed it two weeks ago."
+      },
+      {
+       "s": "agent",
+       "ru": "Хорошо, я отмечу это, чтобы команда проверила и обновила ваши часы. Они свяжутся с вами по этому номеру. Спасибо.",
+       "ru_en": "OK, I'll note this so the team can verify and update your hours. They'll contact you at this number. Thank you.",
+       "es": "Perfecto. Voy a dejar nota para que el equipo lo verifique y actualice tu turno. Te van a confirmar a este número. Gracias.",
+       "es_en": "OK. I'll note this so the team can verify and update your shift. They'll confirm with you at this number. Thank you."
+      }
+     ]
+    },
+    {
+     "id": "cc-payroll-question",
+     "title": "Payroll question routed to the office",
+     "desc": "Inbound call: a caregiver asks about pay and the request is passed to the team.",
+     "lines": [
+      {
+       "s": "agent",
+       "ru": "Здравствуйте, Азалия, это координатор Аня из ATD Home Health. Чем могу помочь вам сегодня?",
+       "ru_en": "Hello Azaliya, this is Coordinator Anya from ATD Home Health. How can I help you today?",
+       "es": "Hola María, habla la coordinadora Ana de ATD Home Health. ¿En qué puedo ayudarte hoy?",
+       "es_en": "Hello María, this is Coordinator Ana from ATD Home Health. How can I help you today?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Почему моя зарплата за этот период меньше, чем в прошлый раз?",
+       "ru_en": "Why is my paycheck this period smaller than last time?",
+       "es": "¿Por qué mi cheque de pago de este periodo es más bajo que el anterior?",
+       "es_en": "Why is my paycheck this period smaller than the last one?"
+      },
+      {
+       "s": "agent",
+       "ru": "Я не могу сама подтвердить суммы выплат. Я передам ваш вопрос в отдел по зарплате. Вам удобнее получить ответ по телефону или по смс?",
+       "ru_en": "I can't confirm pay amounts myself. I'll pass your question to the payroll team. Would you prefer a call or a text back?",
+       "es": "Yo no puedo confirmar los montos de pago directamente. Voy a pasar tu pregunta al equipo de nómina. ¿Prefieres que te respondan por llamada o por mensaje de texto?",
+       "es_en": "I can't confirm pay amounts myself. I'll pass your question to the payroll team. Would you like a call or a text back?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Смс на этот номер будет удобно.",
+       "ru_en": "A text to this number is fine.",
+       "es": "Un mensaje de texto a este número está bien.",
+       "es_en": "A text to this number is fine."
+      },
+      {
+       "s": "agent",
+       "ru": "Записала: вы хотите узнать, почему изменилась зарплата за этот период, и ждёте ответ по смс на этот номер. Спасибо за вашу работу.",
+       "ru_en": "Noted: you'd like to know why this period's pay changed, with a text reply to this number. Thank you for your service.",
+       "es": "Entendido: quieres saber por qué cambió tu pago este periodo y prefieres respuesta por mensaje de texto a este número. Gracias por tu trabajo.",
+       "es_en": "Noted: you'd like to know why this period's pay changed, with a text reply to this number. Thank you for your service."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "caregiver",
+   "title": "Extra: caregiver and client interactions",
+   "subtitle": "Everyday conversations during a home care visit.",
+   "scenarios": [
+    {
+     "id": "morning-checkin",
+     "title": "Morning greeting & wellness check",
+     "desc": "",
+     "lines": [
+      {
+       "s": "caregiver",
+       "ru": "Доброе утро, мистер Коган! Это Светлана, сегодня я ваш помощник. Как вы себя чувствуете?",
+       "ru_en": "Good morning, Mr. Kogan! This is Svetlana, I'm your caregiver today. How are you feeling?",
+       "es": "Buenos días, señor Peña. Soy María, su cuidadora hoy. ¿Cómo se siente?",
+       "es_en": "Good morning, Mr. Peña. I'm María, your caregiver today. How are you feeling?"
+      },
+      {
+       "s": "client",
+       "ru": "Доброе утро. Я плохо спал прошлой ночью, спина немного болит.",
+       "ru_en": "Good morning. I didn't sleep well last night, my back is a bit sore.",
+       "es": "Buenos días. No dormí muy bien anoche. Me duele un poco la espalda.",
+       "es_en": "Good morning. I didn't sleep very well last night. My back hurts a little."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Жаль это слышать. Давайте сначала измерю вам давление и температуру, хорошо?",
+       "ru_en": "I'm sorry to hear that. Let me check your blood pressure and temperature first, okay?",
+       "es": "Lamento escuchar eso. Primero le voy a tomar la presión y la temperatura, ¿de acuerdo?",
+       "es_en": "I'm sorry to hear that. First I'll check your blood pressure and temperature, okay?"
+      },
+      {
+       "s": "client",
+       "ru": "Хорошо, давайте.",
+       "ru_en": "Okay, go ahead.",
+       "es": "Está bien, adelante.",
+       "es_en": "That's fine, go ahead."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Давление 130 на 80, температура в норме. После завтрака я помогу вам сделать лёгкую разминку.",
+       "ru_en": "Your blood pressure is 130 over 80, and your temperature is normal. After breakfast, I'll help you do some gentle stretches.",
+       "es": "Su presión está en 130 sobre 80 y la temperatura es normal. Después del desayuno le ayudo a hacer unos estiramientos suaves.",
+       "es_en": "Your blood pressure is 130 over 80 and your temperature is normal. After breakfast I'll help you do some gentle stretches."
+      }
+     ]
+    },
+    {
+     "id": "medication",
+     "title": "Medication reminder",
+     "desc": "",
+     "lines": [
+      {
+       "s": "caregiver",
+       "ru": "Госпожа Петрова, сейчас девять часов. Пора принять утренние лекарства.",
+       "ru_en": "Mrs. Petrova, it's nine o'clock. Time to take your morning medicine.",
+       "es": "Señora Rodríguez, son las nueve en punto. Es hora de tomar sus medicinas de la mañana.",
+       "es_en": "Mrs. Rodríguez, it's nine o'clock. It's time to take your morning medicines."
+      },
+      {
+       "s": "client",
+       "ru": "Какие лекарства мне нужно принять утром?",
+       "ru_en": "Which medicines do I need to take this morning?",
+       "es": "¿Cuáles tengo que tomar esta mañana?",
+       "es_en": "Which ones do I have to take this morning?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Одну таблетку от давления и одну от диабета. Пожалуйста, запейте их полным стаканом воды.",
+       "ru_en": "One blood pressure pill and one diabetes pill. Please take them with a full glass of water.",
+       "es": "Una pastilla para la presión y una para la diabetes. Tómelas con un vaso grande de agua, por favor.",
+       "es_en": "One pill for blood pressure and one for diabetes. Please take them with a big glass of water."
+      },
+      {
+       "s": "client",
+       "ru": "Мне кажется, я уже выпила таблетку от давления раньше.",
+       "ru_en": "I think I already took the blood pressure pill earlier.",
+       "es": "Creo que ya tomé la de la presión antes.",
+       "es_en": "I think I already took the blood pressure one earlier."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Сейчас посмотрю ваш органайзер для таблеток. Ячейка за понедельник утром ещё полная, значит, вы её не принимали. Не переживайте, я отмечу это в вашем журнале.",
+       "ru_en": "Let me check your pill organizer. The Monday morning slot is still full, so you haven't taken it yet. Don't worry, I'll record it in your log.",
+       "es": "Déjeme revisar su pastillero. El espacio del lunes en la mañana todavía está lleno, así que no la ha tomado. No se preocupe, lo anoto en su registro.",
+       "es_en": "Let me check your pill organizer. The Monday morning slot is still full, so you haven't taken it. Don't worry, I'll record it in your log."
+      }
+     ]
+    },
+    {
+     "id": "bathing",
+     "title": "Bathing & personal care",
+     "desc": "",
+     "lines": [
+      {
+       "s": "caregiver",
+       "ru": "Господин Коган, хотите сейчас принять душ? Вода уже тёплая.",
+       "ru_en": "Mr. Kogan, would you like to take a shower now? The water is already warm.",
+       "es": "Señor Peña, ¿le gustaría ducharse ahora? El agua ya está calentita.",
+       "es_en": "Mr. Peña, would you like to shower now? The water is already warm."
+      },
+      {
+       "s": "client",
+       "ru": "Хорошо, но я боюсь поскользнуться в ванной.",
+       "ru_en": "Okay, but I'm afraid of slipping in the bathroom.",
+       "es": "Está bien, pero me da miedo resbalarme en el baño.",
+       "es_en": "Okay, but I'm afraid of slipping in the bathroom."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Не переживайте. Я уже постелила противоскользящий коврик, и вы можете сесть на стул для душа. Держитесь за поручень, я буду рядом.",
+       "ru_en": "Don't worry. I've put down the non-slip mat, and you can sit on the shower chair. Hold onto the grab bar and I'll be right beside you.",
+       "es": "No se preocupe. Ya puse la alfombra antideslizante y puede sentarse en la silla de baño. Agárrese de la barra y yo estaré a su lado.",
+       "es_en": "Don't worry. I already put down the non-slip mat and you can sit on the shower chair. Hold onto the grab bar and I'll be right beside you."
+      },
+      {
+       "s": "client",
+       "ru": "Вода не слишком горячая?",
+       "ru_en": "Is the water too hot?",
+       "es": "¿El agua está muy caliente?",
+       "es_en": "Is the water too hot?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Давайте сначала проверю на вашей руке. Скажите, если будет слишком горячо или холодно, я сразу подстрою.",
+       "ru_en": "Let me test it on your hand first. Tell me if it feels too hot or too cold, and I'll adjust it right away.",
+       "es": "Déjeme probarla en su mano primero. Dígame si la siente muy caliente o muy fría, y la ajusto enseguida.",
+       "es_en": "Let me test it on your hand first. Tell me if it feels too hot or too cold, and I'll adjust it right away."
+      }
+     ]
+    },
+    {
+     "id": "meal",
+     "title": "Meal preparation & dietary needs",
+     "desc": "",
+     "lines": [
+      {
+       "s": "caregiver",
+       "ru": "Госпожа Петрова, что бы вы хотели на обед сегодня? Я могу приготовить рыбу на пару с овощами.",
+       "ru_en": "Mrs. Petrova, what would you like for lunch today? I can make steamed fish with vegetables.",
+       "es": "Señora Rodríguez, ¿qué le gustaría almorzar hoy? Puedo prepararle pescado al vapor con verduras.",
+       "es_en": "Mrs. Rodríguez, what would you like for lunch today? I can make steamed fish with vegetables."
+      },
+      {
+       "s": "client",
+       "ru": "Звучит хорошо, но врач сказал, что мне нужно меньше соли.",
+       "ru_en": "That sounds good, but the doctor said I should eat less salt.",
+       "es": "Eso suena bien, pero el doctor me dijo que debo comer menos sal.",
+       "es_en": "That sounds good, but the doctor told me I should eat less salt."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Конечно, я посолю совсем чуть-чуть, а для вкуса добавлю укроп и лимон. И гречку вместо белого риса, так лучше для вашего сахара.",
+       "ru_en": "Of course, I will use just a little salt and add dill and lemon for flavor. And buckwheat instead of white rice, which is better for your blood sugar.",
+       "es": "Claro, le pongo muy poquita sal y le doy sabor con ajo, cilantro y limón. Y arroz integral en vez de blanco, que es mejor para su azúcar.",
+       "es_en": "Of course, I will use very little salt and add garlic, cilantro and lime for flavor. And brown rice instead of white, which is better for your blood sugar."
+      },
+      {
+       "s": "client",
+       "ru": "Можно мне еще суп?",
+       "ru_en": "Can I have some soup too?",
+       "es": "¿Puedo tomar también un poco de sopa?",
+       "es_en": "Can I have some soup too?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Конечно. Я сварю лёгкий овощной суп. И, пожалуйста, пейте побольше воды днём.",
+       "ru_en": "Of course. I will make a light vegetable soup. And please drink plenty of water during the day.",
+       "es": "Por supuesto. Le preparo una sopita ligera de verduras. Y por favor, tome bastante agua en la tarde también.",
+       "es_en": "Of course. I will make you a light vegetable soup. And please drink plenty of water in the afternoon too."
+      }
+     ]
+    },
+    {
+     "id": "mobility",
+     "title": "Walking & fall prevention",
+     "desc": "",
+     "lines": [
+      {
+       "s": "caregiver",
+       "ru": "Господин Коган, сегодня хорошая погода. Может, прогуляемся немного?",
+       "ru_en": "Mr. Kogan, the weather is nice today. Shall we take a short walk?",
+       "es": "Señor Peña, hoy hace buen tiempo. ¿Le gustaría que demos un paseo corto?",
+       "es_en": "Mr. Peña, the weather is nice today. Would you like us to take a short walk?"
+      },
+      {
+       "s": "client",
+       "ru": "У меня слабость в ногах. Боюсь, что могу упасть.",
+       "ru_en": "My legs feel weak. I'm worried I might fall.",
+       "es": "Siento las piernas débiles. Me preocupa caerme.",
+       "es_en": "My legs feel weak. I'm worried about falling."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Давайте возьмём вашу ходунки. Вставайте медленно. Сначала посидите на краю кровати, чтобы не закружилась голова.",
+       "ru_en": "Let's use your walker. Stand up slowly. Sit at the edge of the bed for a moment first so you don't get dizzy.",
+       "es": "Vamos a usar su andador. Póngase de pie despacio. Siéntese primero al borde de la cama un momento para que no se maree.",
+       "es_en": "Let's use your walker. Stand up slowly. Sit at the edge of the bed for a moment first so you don't get dizzy."
+      },
+      {
+       "s": "client",
+       "ru": "Хорошо, я встал. Пожалуйста, идите чуть медленнее.",
+       "ru_en": "Okay, I'm standing. Please walk a little slower.",
+       "es": "Está bien, ya estoy de pie. Camine un poco más despacio, por favor.",
+       "es_en": "Okay, I'm standing. Please walk a little slower."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Без проблем. Я держу вас под руку. Если почувствуете усталость, скажите, и мы присядем отдохнуть.",
+       "ru_en": "No problem. I'm holding your arm. If you feel tired, let me know and we'll sit down and rest.",
+       "es": "No hay problema. Le sostengo del brazo. Si en algún momento se siente cansado, avíseme y nos sentamos a descansar.",
+       "es_en": "No problem. I'm holding your arm. If you feel tired at any point, let me know and we'll sit down and rest."
+      }
+     ]
+    },
+    {
+     "id": "unwell",
+     "title": "Client feels unwell",
+     "desc": "",
+     "lines": [
+      {
+       "s": "client",
+       "ru": "Светлана, мне вдруг стало кружиться голова, и в груди немного сдавило.",
+       "ru_en": "Svetlana, I suddenly feel dizzy, and my chest feels a bit tight.",
+       "es": "María, de repente me siento mareada y tengo un poco de presión en el pecho.",
+       "es_en": "María, I suddenly feel dizzy and I have a bit of tightness in my chest."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Госпожа Петрова, пожалуйста, медленно присядьте и не двигайтесь. Давление в груди усиливается?",
+       "ru_en": "Mrs. Petrova, please sit down slowly and don't move. Is the tightness getting worse?",
+       "es": "Señora Rodríguez, por favor siéntese despacio y no se mueva. ¿La presión en el pecho está empeorando?",
+       "es_en": "Mrs. Rodríguez, please sit down slowly and don't move. Is the tightness in your chest getting worse?"
+      },
+      {
+       "s": "client",
+       "ru": "Стало чуть легче, но я всё равно слабая.",
+       "ru_en": "It's a little better, but I still feel weak.",
+       "es": "Está un poco mejor, pero todavía me siento débil.",
+       "es_en": "It's a little better, but I still feel weak."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Я сейчас измерю вам давление и сразу позвоню медсестре в ATD Home Health. Если боль в груди вернётся, я сразу вызову 911.",
+       "ru_en": "I'm going to check your blood pressure and call the nurse at ATD Home Health right away. If the chest pain comes back, I will call 911 immediately.",
+       "es": "Voy a tomarle la presión y llamar de inmediato a la enfermera de la agencia. Si vuelve el dolor en el pecho, llamo al 911 enseguida.",
+       "es_en": "I'm going to check your blood pressure and call the nurse at the agency right away. If the chest pain comes back, I'll call 911 immediately."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Я также сообщу вашей дочери, что случилось. Я буду рядом с вами.",
+       "ru_en": "I'll also let your daughter know what happened. I'll stay right here with you.",
+       "es": "También le aviso a su hija lo que pasó. Me quedo aquí con usted.",
+       "es_en": "I'll also let your daughter know what happened. I'll stay here with you."
+      }
+     ]
+    },
+    {
+     "id": "schedule-change",
+     "title": "Schedule change call with family",
+     "desc": "",
+     "lines": [
+      {
+       "s": "family",
+       "ru": "Здравствуйте, это дочь господина Когана. Его сиделка ещё не пришла сегодня утром.",
+       "ru_en": "Hello, this is Mr. Kogan's daughter. His caregiver hasn't arrived yet this morning.",
+       "es": "Hola, habla la hija del señor Peña. Su cuidadora todavía no ha llegado esta mañana.",
+       "es_en": "Hello, this is Mr. Peña's daughter. His caregiver hasn't arrived yet this morning."
+      },
+      {
+       "s": "coordinator",
+       "ru": "Спасибо, что позвонили. Извините за задержку. Его постоянная сиделка сегодня заболела, поэтому мы нашли замену.",
+       "ru_en": "Thank you for calling. I'm sorry for the wait. His regular caregiver is sick today, so we've arranged a replacement.",
+       "es": "Gracias por llamar. Disculpe la espera. Su cuidadora habitual está enferma hoy, así que hemos asignado una reemplazante.",
+       "es_en": "Thank you for calling. I'm sorry for the wait. His regular caregiver is sick today, so we've arranged a replacement."
+      },
+      {
+       "s": "family",
+       "ru": "Когда новая сиделка придёт? Моему отцу нужно принять лекарства в десять.",
+       "ru_en": "When will the new caregiver arrive? My father needs to take his medicine at ten.",
+       "es": "¿A qué hora llegará la nueva cuidadora? Mi papá necesita tomar su medicina a las diez.",
+       "es_en": "When will the new caregiver arrive? My father needs to take his medicine at ten."
+      },
+      {
+       "s": "coordinator",
+       "ru": "Она будет в половине десятого. Она говорит по-русски, и я уже передала ей план ухода и расписание приёма лекарств.",
+       "ru_en": "She will arrive at nine-thirty. She speaks Russian, and I have already given her his care plan and medication schedule.",
+       "es": "Ella llegará a las nueve y media. Habla español, y ya le pasé el plan de cuidado y el horario de los medicamentos.",
+       "es_en": "She will arrive at nine-thirty. She speaks Spanish, and I already gave her his care plan and medication schedule."
+      },
+      {
+       "s": "family",
+       "ru": "Хорошо, спасибо. Пожалуйста, напишите мне, когда она придёт.",
+       "ru_en": "Okay, thank you. Please text me when she arrives.",
+       "es": "Está bien, gracias. Por favor avíseme por mensaje cuando llegue.",
+       "es_en": "Okay, thank you. Please text me when she arrives."
+      }
+     ]
+    },
+    {
+     "id": "end-of-visit",
+     "title": "End of visit & next appointment",
+     "desc": "",
+     "lines": [
+      {
+       "s": "caregiver",
+       "ru": "Господин Коган, моя смена почти закончилась. Сегодня вы приняли все лекарства, пообедали, и мы с вами гуляли двадцать минут.",
+       "ru_en": "Mr. Kogan, my shift is almost over. Today you took all your medicine, had lunch, and we walked for twenty minutes.",
+       "es": "Señor Peña, ya casi termino mi turno. Hoy tomó todas sus medicinas, almorzó y caminamos veinte minutos.",
+       "es_en": "Mr. Peña, my shift is almost over. Today you took all your medicine, had lunch, and we walked for twenty minutes."
+      },
+      {
+       "s": "client",
+       "ru": "Спасибо, Светлана. Когда вы придёте снова?",
+       "ru_en": "Thank you, Svetlana. When are you coming back?",
+       "es": "Gracias, María. ¿Cuándo vuelves?",
+       "es_en": "Thank you, María. When are you coming back?"
+      },
+      {
+       "s": "caregiver",
+       "ru": "Я приду завтра утром в девять. Я оставила стакан воды и ваш телефон рядом с креслом.",
+       "ru_en": "I'll be back tomorrow morning at nine. I've left a glass of water and your phone next to your chair.",
+       "es": "Regreso mañana en la mañana a las nueve. Le dejé un vaso de agua y su teléfono al lado de la silla.",
+       "es_en": "I'll be back tomorrow morning at nine. I left a glass of water and your phone next to your chair."
+      },
+      {
+       "s": "client",
+       "ru": "Хорошо, очень заботливо с вашей стороны.",
+       "ru_en": "Good, that's very thoughtful of you.",
+       "es": "Muy bien, qué detalle de tu parte.",
+       "es_en": "Good, that's very thoughtful of you."
+      },
+      {
+       "s": "caregiver",
+       "ru": "Если что-то понадобится сегодня вечером, пожалуйста, позвоните на горячую линию агентства. Всего доброго, до завтра!",
+       "ru_en": "If you need anything tonight, please call the agency hotline. Take care, see you tomorrow!",
+       "es": "Si necesita algo esta noche, por favor llame a la línea de ATD Home Health. Cuídese, ¡nos vemos mañana!",
+       "es_en": "If you need anything tonight, please call the ATD Home Health hotline. Take care, see you tomorrow!"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
